@@ -98,6 +98,6 @@ Node.js의 서버가 켜져 있는 상황에서 React-Native가 get, post 등의
 
 ---
 
-### 어려웠던 점, TroubleShooting
+### TroubleShooting
 
 -
