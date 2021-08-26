@@ -1,6 +1,6 @@
 # API
 
-### 구조/기능 설명
+### Intro
 
 Node.js의 서버가 켜져 있는 상황에서 React-Native가 get, post 등의 http 메소드로 서버에게 요청을 보내면 Node.js는 React-Native가 보낸 요청에 따라 알맞은 핸들링을 한다.
 
