@@ -94,6 +94,69 @@ Node.js의 서버가 켜져 있는 상황에서 React-Native가 get, post 등의
 }
 ```
 
+#### 1-2. 로컬로그인
+
+- **URL** : /account/signin
+- **METHOD** : /POST
+- **REQUEST BODY** :
+
+```
+{
+    "email":"param@ajou.ac.kr",
+    "password":"@2345reqw"
+}
+```
+
+- **RETURN** :
+
+성공
+
+```
+{
+    "status": "SUCCESS",
+    "message": "로그인에 성공했습니다.",
+    "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2MTI4OWU3ZjU0ZTk2Zjc3ZDRlMWE4YzciLCJuYW1lIjoi7YyM656MIiwiaWF0IjoxNjMwMTQwODExLCJleHAiOjE2MzEzNTA0MTEsInN1YiI6InVzZXJJbmZvIn0.9-oj74u01SFFhxQW7DtCi0qsP2ST5uX3neFqBy4GVsY"
+}
+```
+
+실패
+
+1. name, email, password 중 한 개라도 비어있을 경우
+
+```
+{
+    "status": "FAILED",
+    "message": "빈 문자열입니다.",
+}
+```
+
+2. 이메일은 있으나 비밀번호가 일치하지 않는 경우
+
+```
+{
+    "status": "FAILED",
+    "message": "올바르지 않은 비밀번호입니다.",
+}
+```
+
+3. 해당 이메일 유저가 존재하지 않을 경우
+
+```
+{
+    "status": "FAILED",
+    "message": "가입하지 않은 사용자입니다.",
+}
+```
+
+4. 기타
+
+```
+{
+    "status": "FAILED",
+    "message": "(기타 동작) 중 에러가 발생하였습니다.",
+}
+```
+
 </br>
 
 ---
