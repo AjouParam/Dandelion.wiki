@@ -159,6 +159,72 @@ Node.js의 서버가 켜져 있는 상황에서 React-Native가 get, post 등의
 
 </br>
 
+#### 1-3. 중복확인
+
+##### 1-3-1. 이메일 체크
+
+- **URL** : /account/checkEmail
+- **METHOD** : /POST
+- **REQUEST BODY** :
+
+```
+{
+    "email":"param@ajou.ac.kr"
+}
+```
+
+- **RETURN** :
+
+성공
+
+```
+{
+    "status": "SUCCESS",
+    "message": "사용가능한 이메일입니다."
+}
+```
+
+실패
+
+```
+{
+    "status": "FAILED",
+    "message": "이미 가입된 이메일입니다."
+}
+```
+
+##### 1-3-2. 닉네임 체크
+
+- **URL** : /account/checkName
+- **METHOD** : /POST
+- **REQUEST BODY** :
+
+```
+{
+    "name":"maxcha98@ajou.ac.kr"
+}
+```
+
+- **RETURN** :
+
+성공
+
+```
+{
+    "status": "SUCCESS",
+    "message": "사용가능한 닉네임입니다."
+}
+```
+
+실패
+
+```
+{
+    "status": "FAILED",
+    "message": "이미 사용중인 닉네임입니다."
+}
+```
+
 ---
 
 ### TroubleShooting
