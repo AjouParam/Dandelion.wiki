@@ -224,7 +224,52 @@ Node.js의 서버가 켜져 있는 상황에서 React-Native가 get, post 등의
     "message": "이미 사용중인 닉네임입니다."
 }
 ```
+#### 1-4. 토큰 재발행
 
+- **URL** : /account/regenerateToken
+- **METHOD** : /GET
+- **Headers** :
+
+```
+{
+    "x-access-token" : "만료되지 않은 jwt 토큰"
+}
+```
+
+- **RETURN** :
+
+성공
+
+```
+{
+    "status": "SUCCESS",
+    "message": "토큰을 재발행하였습니다.",
+    "accessToken": "eyJhbGndhSTHK50"
+}
+```
+#### 1-5. 이메일 인증
+
+- **URL** : /account/emailAuth
+- **METHOD** : /POST
+- **REQUEST BODY** :
+
+```
+{
+    "email":"duliesoures@gmail.com"
+}
+```
+
+- **RETURN** :
+
+성공
+
+```
+{
+    "status": "SUCCESS",
+    "message": "이메일을 보내기에 성공하였습니다.",
+    "code": "9573"
+}
+```
 ---
 
 ### TroubleShooting
