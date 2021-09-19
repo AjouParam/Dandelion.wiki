@@ -325,7 +325,7 @@ Node.js의 서버가 켜져 있는 상황에서 React-Native가 get, post 등의
 
 ```
 {
-    "userPosition":{
+    "centerPosition":{
         "latitude" : 37.28326843430806,
         "longitude":127.04454697578383
     },
