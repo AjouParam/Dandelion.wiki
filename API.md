@@ -270,6 +270,112 @@ Node.js의 서버가 켜져 있는 상황에서 React-Native가 get, post 등의
     "code": "9573"
 }
 ```
+
+### 2. 메인
+
+#### 2-1. 민들레 생성
+
+- **URL** : /dandelion/create
+- **METHOD** : /POST
+- **REQUEST BODY** :
+
+```
+{
+    "name" : "노천 극장 뒷편",
+    "location":{
+        "longitude":127.04546648336702,
+        "latitude":37.28187449622762
+    },
+    "description":"여기가 구경 핫스팟인데"
+}
+```
+
+- **RETURN** :
+
+성공
+
+```
+{
+    "status": "SUCCESS",
+    "message": "민들레 생성에 성공했습니다.",
+    "data": {
+        "createdAt": "2021-09-19T13:11:52.490Z",
+        "level": 1,
+        "_id": "614737180c51e4822031ded5",
+        "name": "노천 극장 뒷편",
+        "_creator": "6136538af29fa1655c012668",
+        "location": {
+            "type": "Point",
+            "coordinates": [
+                127.04546648336702,
+                37.28187449622762
+            ]
+        },
+        "description": "여기가 구경 핫스팟인데",
+        "__v": 0
+    }
+}
+```
+
+#### 2-2. 민들레 가져오기
+
+- **URL** : /dandelion/get
+- **METHOD** : /POST
+- **REQUEST BODY** :
+
+```
+{
+    "userPosition":{
+        "latitude" : 37.28326843430806,
+        "longitude":127.04454697578383
+    },
+    "maxDistance":100 //maxDistance는 최대 몇 m까지 불러올 것인가
+}
+```
+
+- **RETURN** :
+
+성공
+
+```
+{
+    "status": "SUCCESS",
+    "message": "민들레 불러오기에 성공했습니다.",
+    "data": [
+        {
+            "name": "컵밥 먹는 곳",
+            "level": 1,
+            "_id": "6145e8d535a2ca50cc2054f6",
+            "location": {
+                "longitude": 127.04386746757788,
+                "latitude": 37.2832631338081
+            },
+            "ovelap": false
+        },
+        {
+            "name": "성호관 앞",
+            "level": 1,
+            "_id": "6145e95235a2ca50cc2054f8",
+            "location": {
+                "longitude": 127.04510657077695,
+                "latitude": 37.28268537707143
+            },
+            "ovelap": false
+        },
+        {
+            "name": "동방들",
+            "level": 1,
+            "_id": "6145e98935a2ca50cc2054fa",
+            "location": {
+                "longitude": 127.04547963410569,
+                "latitude": 37.28350695642108
+            },
+            "ovelap": false
+        }
+    ]
+}
+```
+
 ---
 
 ### TroubleShooting
