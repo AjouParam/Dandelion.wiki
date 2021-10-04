@@ -277,6 +277,7 @@ Node.js의 서버가 켜져 있는 상황에서 React-Native가 get, post 등의
 
 - **URL** : /dandelion/create
 - **METHOD** : /POST
+- **HEADER** :( x-access-token : 토큰 값 ) (key : value)
 - **REQUEST BODY** :
 
 ```
@@ -321,6 +322,7 @@ Node.js의 서버가 켜져 있는 상황에서 React-Native가 get, post 등의
 
 - **URL** : /dandelion/get
 - **METHOD** : /POST
+- **HEADER** :( x-access-token : 토큰 값 ) (key : value)
 - **REQUEST BODY** :
 
 ```
@@ -375,6 +377,165 @@ Node.js의 서버가 켜져 있는 상황에서 React-Native가 get, post 등의
     ]
 }
 ```
+
+### 3. 민들레 상세 - 게시글
+
+#### 3-1. 게시글 생성
+
+- **URL** : /:dandelionId/post/create
+- **METHOD** : /POST
+- **HEADER** :( x-access-token : 토큰 값 ) (key : value)
+- **PATH VARIABLES** : ( dandelionId : 민들레의 ObjectId, 즉 인덱스 ) (key : value)
+- **REQUEST BODY** :
+
+```
+{
+    "title":"test2에 첫게시글",
+    "text":"블라블라",
+    "location":{
+        "longitude":127.04275784194242,
+        "latitude":37.28335975273373
+    },
+    "images":["test1.jpg","test2.jpg"]
+}
+```
+
+- **RETURN** :
+
+성공
+
+```
+{
+    "status": "SUCCESS",
+    "message": "게시글을 작성하였습니다.",
+    "data": {
+        "createdAt": "2021-10-04T08:50:51.405Z",
+        "updatedAt": "2021-10-04T08:50:45.717Z",
+        "likes": 0,
+        "images": [
+            "test1.jpg",
+            "test2.jpg"
+        ],
+        "comments": 0,
+        "_id": "615ac06b37a3bd4cc0c2f91c",
+        "_user": "61365d8cd4e22a2dd4df2a6f",
+        "_dandelion": "614c4ae99aa99a08e0d57c30",
+        "location": {
+            "type": "Point",
+            "coordinates": [
+                127.04275784194242,
+                37.28335975273373
+            ]
+        },
+        "title": "test2에 첫게시글",
+        "text": "블라블라",
+        "__v": 0
+    }
+}
+```
+
+#### 3-2. 게시글 가져오기
+
+- **URL** : /:dandelionId/post/
+- **METHOD** : /GET
+- **HEADER** :( x-access-token : 토큰 값 ) (key : value)
+- **PATH VARIABLES** : ( dandelionId : 민들레의 ObjectId, 즉 인덱스 ) (key : value)
+- **RETURN** :
+
+성공
+
+```
+{
+    "status": "SUCCESS",
+    "message": "민들레에 해당하는 게시글입니다.",
+    "data": [
+        {
+            "_id": "615ac06b37a3bd4cc0c2f91c",
+            "location": {
+                "longitude": 127.04275784194242,
+                "latitude": 37.28335975273373
+            },
+            "createdAt": "2021-10-04T08:50:51.405Z",
+            "updatedAt": "2021-10-04T09:29:20.810Z",
+            "_dandelion": "614c4ae99aa99a08e0d57c30",
+            "_user": {
+                "_id": "61365d8cd4e22a2dd4df2a6f",
+                "name": "testUser0907"
+            },
+            "title": "test2 게시글 수정",
+            "text": "blahblah",
+            "images": [
+                "one",
+                "two"
+            ],
+            "likes": 0,
+            "comments": 0
+        }
+    ]
+}
+```
+
+#### 3-3. 게시글 수정
+
+- **URL** : /:dandelionId/post/update/:postId
+- **METHOD** : /PATCH
+- **HEADER** :( x-access-token : 토큰 값 ) (key : value)
+- **PATH VARIABLES** : 
+  * ( dandelionId : 민들레의 ObjectId, 즉 인덱스 ) (key : value)
+  * ( postId : 게시글의 ObjectId, 즉 인덱스 ) (key : value)
+- **REQUEST BODY** :
+
+```
+{
+    "title":"test2 게시글 수정",
+    "text":"blahblah",
+    "images":["one","two"]
+}
+```
+
+- **RETURN** :
+
+성공
+
+```
+{
+    "status": "SUCCESS",
+    "message": "게시글이 수정되었습니다."
+}
+```
+
+#### 3-4. 게시글 삭제
+
+- **URL** : /:dandelionId/post/delete/:postId
+- **METHOD** : /DELETE
+- **HEADER** :( x-access-token : 토큰 값 ) (key : value)
+- **PATH VARIABLES** : 
+  * ( dandelionId : 민들레의 ObjectId, 즉 인덱스 ) (key : value)
+  * ( postId : 게시글의 ObjectId, 즉 인덱스 ) (key : value)
+- **RETURN** :
+
+성공
+
+```
+{
+    "status": "SUCCESS",
+    "message": "게시글을 삭제하였습니다."
+}
+```
+실패
+
+```
+{
+    "status": "SUCCESS",
+    "message": (case에 따른 메세지)
+}
+```
+
+1. 존재하지 않는 민들레 인덱스인 경우
+2. 존재하지 않는 게시글 인덱스인 경우
+3. 게시글 인덱스가 민들레 인덱스와 매치하지 않는 경우
+4. 인덱스 타입이 잘못된 ObjectId인 경우
+
 
 ---
 
