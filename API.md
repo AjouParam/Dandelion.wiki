@@ -440,6 +440,9 @@ Node.js의 서버가 켜져 있는 상황에서 React-Native가 get, post 등의
 - **METHOD** : /GET
 - **HEADER** :( x-access-token : 토큰 값 ) (key : value)
 - **PATH VARIABLES** : ( dandelionId : 민들레의 ObjectId, 즉 인덱스 ) (key : value)
+- **QUERY PARAMS** : 
+  * ( page : 현재 페이지 수 ) (key : value)
+  * ( maxPost : 페이지마다 가져올 게시글 수 ) (key : value)
 - **RETURN** :
 
 성공
@@ -460,7 +463,8 @@ Node.js의 서버가 켜져 있는 상황에서 React-Native가 get, post 등의
             "_dandelion": "614c4ae99aa99a08e0d57c30",
             "_user": {
                 "_id": "61365d8cd4e22a2dd4df2a6f",
-                "name": "testUser0907"
+                "name": "testUser0907",
+                "thumbnail":(유저 프사 s3 링크)
             },
             "title": "test2 게시글 수정",
             "text": "blahblah",
