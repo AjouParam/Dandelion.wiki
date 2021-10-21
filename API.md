@@ -610,7 +610,7 @@ Node.js의 서버가 켜져 있는 상황에서 React-Native가 get, post 등의
 - **PATH VARIABLES** : ( dandelionId : 민들레의 ObjectId, 즉 인덱스 ) (key : value)
 - **QUERY PARAMS** : 
   * ( page : 현재 페이지 수 ) (key : value) (시작은 0부터)
-  * ( maxPost : 페이지마다 가져올 게시글 수 ) (key : value)
+  * ( maxPost : 페이지마다 가져올 이벤트 수 ) (key : value)
 - **RETURN** :
 
 성공
@@ -764,7 +764,7 @@ Node.js의 서버가 켜져 있는 상황에서 React-Native가 get, post 등의
 - **PATH VARIABLES** : ( postId : 민들레 게시글/이벤트의 ObjectId, 즉 인덱스 ) (key : value)
 - **QUERY PARAMS** : 
   * ( page : 현재 페이지 수 ) (key : value) (시작은 0부터)
-  * ( maxPost : 페이지마다 가져올 게시글 수 ) (key : value)
+  * ( maxPost : 페이지마다 가져올 댓글 수 ) (key : value)
 - **RETURN** :
 
 성공
@@ -860,7 +860,141 @@ Node.js의 서버가 켜져 있는 상황에서 React-Native가 get, post 등의
 2. 존재하지 않는 댓글 인덱스인 경우
 3. 게시글/이벤트 인덱스가 댓글 인덱스와 매치하지 않는 경우
 4. 인덱스 타입이 잘못된 ObjectId인 경우
-5. 작성자가 아닌 경우
+5. 작성자가 아닌 경우에 수정/삭제하려는 경우
+
+### 6. 답글
+
+#### 6-1. 답글 생성
+
+- **URL** : /:parentCommentId/nestedComment/create
+- **METHOD** : /POST
+- **HEADER** :( x-access-token : 토큰 값 ) (key : value)
+- **PATH VARIABLES** : ( parentCommentId : 댓글의 ObjectId ) (key : value)
+- **REQUEST BODY** :
+
+```
+{
+    "text":"달고나 댓글 1022"
+}
+```
+
+- **RETURN** :
+
+성공
+
+```
+{
+    "status": "SUCCESS",
+    "message": "답글을 작성하였습니다.",
+    "data": {
+        "depth": 2,
+        "isDeleted": false,
+        "createdAt": "2021-10-22T00:24:12.759Z",
+        "updatedAt": "2021-10-22T00:24:12.759Z",
+        "_id": "61718725eb364c490c846b3c",
+        "_post": "615f10fc81bde2745cecaefc",
+        "_user": "61365d8cd4e22a2dd4df2a6f",
+        "_parentComment": "616484d4072c963f5c5c3f7b",
+        "text": "첫 댓글에 대한 답글",
+        "__v": 0
+    }
+}
+```
+
+#### 6-2. 답글 가져오기
+
+- **URL** : /:parentCommentId/nestedComment/
+- **METHOD** : /GET
+- **HEADER** :( x-access-token : 토큰 값 ) (key : value)
+- **PATH VARIABLES** : ( parentCommentId : 댓글의 ObjectId ) (key : value)
+- **QUERY PARAMS** : 
+  * ( page : 현재 페이지 수 ) (key : value) (시작은 0부터)
+  * ( maxPost : 페이지마다 가져올 답글 수 ) (key : value)
+- **RETURN** :
+
+성공
+
+```
+{
+    "status": "SUCCESS",
+    "message": "댓글에 해당하는 답글입니다.",
+    "data": [
+        {
+            "_id": "61718725eb364c490c846b3c",
+            "depth": 2,
+            "createdAt": "2021-10-22T00:24:12.759Z",
+            "updatedAt": "2021-10-22T00:24:12.759Z",
+            "_post": "615f10fc81bde2745cecaefc",
+            "_user": {
+                "_id": "61365d8cd4e22a2dd4df2a6f",
+                "name": "testUser0907"
+            },
+            "_parentComment": "616484d4072c963f5c5c3f7b",
+            "text": "첫 댓글에 대한 답글"
+        }
+    ]
+}
+```
+
+#### 6-3. 답글 수정
+
+- **URL** : /:parentCommentId/nestedComment/update/:commentId
+- **METHOD** : /PATCH
+- **HEADER** :( x-access-token : 토큰 값 ) (key : value)
+- **PATH VARIABLES** : 
+  * ( parentCommentId : 댓글의 ObjectId ) (key : value)
+  * ( commentId : 답글의 ObjectId ) (key : value)
+- **REQUEST BODY** :
+
+```
+{
+    "text":"수정됨222"
+}
+```
+
+- **RETURN** :
+
+성공
+
+```
+{
+    "status": "SUCCESS",
+    "message": "답글이 수정되었습니다."
+}
+```
+
+#### 6-4. 답글 삭제
+
+- **URL** : /:parentCommentId/nestedComment/delete/:commentId
+- **METHOD** : /DELETE
+- **HEADER** :( x-access-token : 토큰 값 ) (key : value)
+- **PATH VARIABLES** : 
+  * ( parentCommentId : 댓글의 ObjectId ) (key : value)
+  * ( commentId : 답글의 ObjectId ) (key : value)
+- **RETURN** :
+
+성공
+
+```
+{
+    "status": "SUCCESS",
+    "message": "답글을 삭제하였습니다."
+}
+```
+실패
+
+```
+{
+    "status": "SUCCESS",
+    "message": (case에 따른 메세지)
+}
+```
+
+1. 존재하지 않는 댓글 인덱스인 경우
+2. 존재하지 않는 답글 인덱스인 경우
+3. 답글 인덱스가 댓글 인덱스와 매치하지 않는 경우
+4. 인덱스 타입이 잘못된 ObjectId인 경우
+5. 작성자가 아닌 경우에 삭제/수정하려는 경우
 
 ---
 
