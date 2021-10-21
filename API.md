@@ -718,6 +718,150 @@ Node.js의 서버가 켜져 있는 상황에서 React-Native가 get, post 등의
 3. 이벤트 인덱스가 민들레 인덱스와 매치하지 않는 경우
 4. 인덱스 타입이 잘못된 ObjectId인 경우
 
+### 5. 댓글
+
+#### 5-1. 댓글 생성
+
+- **URL** : /:postId/comment/create
+- **METHOD** : /POST
+- **HEADER** :( x-access-token : 토큰 값 ) (key : value)
+- **PATH VARIABLES** : ( postId : 민들레 게시글 혹은 이벤트의 ObjectId. eventId여도 postId 이름으로 보내줄 것. ) (key : value)
+- **REQUEST BODY** :
+
+```
+{
+    "text":"달고나 댓글 1022"
+}
+```
+
+- **RETURN** :
+
+성공
+
+```
+{
+    "status": "SUCCESS",
+    "message": "댓글을 작성하였습니다.",
+    "data": {
+        "depth": 1,
+        "isDeleted": false,
+        "createdAt": "2021-10-22T00:12:00.443Z",
+        "updatedAt": "2021-10-22T00:09:38.639Z",
+        "_id": "6171834068bce21c44dd0d7b",
+        "_user": "61365d8cd4e22a2dd4df2a6f",
+        "_post": "616c58c6e31deb2e741afe65",
+        "text": "달고나 댓글 1022",
+        "__v": 0
+    }
+}
+```
+
+#### 5-2. 댓글 가져오기
+
+- **URL** : /:postId/comment/
+- **METHOD** : /GET
+- **HEADER** :( x-access-token : 토큰 값 ) (key : value)
+- **PATH VARIABLES** : ( postId : 민들레 게시글/이벤트의 ObjectId, 즉 인덱스 ) (key : value)
+- **QUERY PARAMS** : 
+  * ( page : 현재 페이지 수 ) (key : value) (시작은 0부터)
+  * ( maxPost : 페이지마다 가져올 게시글 수 ) (key : value)
+- **RETURN** :
+
+성공
+
+```
+{
+    "status": "SUCCESS",
+    "message": "게시글에 해당하는 댓글입니다.",
+    "data": [
+        {
+            "_id": "616c5988e31deb2e741afe6b",
+            "depth": 1, //댓글이면 1, 답글이면 2, (확장성 고려, 추후 다답글은 3 등등)
+            "createdAt": "2021-10-17T17:12:40.481Z",
+            "_user": {
+                "_id": "61365d8cd4e22a2dd4df2a6f",
+                "name": "testUser0907"
+            },
+            "_post": "616c58c6e31deb2e741afe65",
+            "text": "달고나 두번째 댓글",
+            "nestedComments": 1 // 답글 개수
+        },
+        {
+            "_id": "616c58ece31deb2e741afe68",
+            "depth": 1,
+            "createdAt": "2021-10-17T17:10:04.209Z",
+            "_user": {
+                "_id": "61365d8cd4e22a2dd4df2a6f",
+                "name": "testUser0907"
+            },
+            "_post": "616c58c6e31deb2e741afe65",
+            "text": "달고나 첫 댓글",
+            "nestedComments": 0
+        }
+    ]
+}
+```
+
+#### 5-3. 댓글 수정
+
+- **URL** : /:postId/comment/update/:commentId
+- **METHOD** : /PATCH
+- **HEADER** :( x-access-token : 토큰 값 ) (key : value)
+- **PATH VARIABLES** : 
+  * ( postId : 민들레 게시글/이벤트의 ObjectId, 즉 인덱스 ) (key : value)
+  * ( commentId : 댓글의 ObjectId, 즉 인덱스 ) (key : value)
+- **REQUEST BODY** :
+
+```
+{
+    "text":"수정됨222"
+}
+```
+
+- **RETURN** :
+
+성공
+
+```
+{
+    "status": "SUCCESS",
+    "message": "덧글이 수정되었습니다."
+}
+```
+
+#### 5-4. 댓글 삭제
+
+- **URL** : /:postId/comment/delete/:commentId
+- **METHOD** : /DELETE
+- **HEADER** :( x-access-token : 토큰 값 ) (key : value)
+- **PATH VARIABLES** : 
+  * ( postId : 민들레 게시글/이벤트의 ObjectId, 즉 인덱스 ) (key : value)
+  * ( commentId : 댓글의 ObjectId, 즉 인덱스 ) (key : value)
+- **RETURN** :
+
+성공
+
+```
+{
+    "status": "SUCCESS",
+    "message": "댓글을 삭제하였습니다."
+}
+```
+실패
+
+```
+{
+    "status": "SUCCESS",
+    "message": (case에 따른 메세지)
+}
+```
+
+1. 존재하지 않는 게시글/이벤트 인덱스인 경우
+2. 존재하지 않는 댓글 인덱스인 경우
+3. 게시글/이벤트 인덱스가 댓글 인덱스와 매치하지 않는 경우
+4. 인덱스 타입이 잘못된 ObjectId인 경우
+5. 작성자가 아닌 경우
+
 ---
 
 ### TroubleShooting
