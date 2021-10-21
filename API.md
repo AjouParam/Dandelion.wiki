@@ -540,6 +540,183 @@ Node.js의 서버가 켜져 있는 상황에서 React-Native가 get, post 등의
 3. 게시글 인덱스가 민들레 인덱스와 매치하지 않는 경우
 4. 인덱스 타입이 잘못된 ObjectId인 경우
 
+### 4. 민들레 상세 - 이벤트
+
+#### 4-1. 이벤트 생성
+
+- **URL** : /:dandelionId/event/create
+- **METHOD** : /POST
+- **HEADER** :( x-access-token : 토큰 값 ) (key : value)
+- **PATH VARIABLES** : ( dandelionId : 민들레의 ObjectId, 즉 인덱스 ) (key : value)
+- **REQUEST BODY** :
+
+```
+{
+    "title":"10.21 event test(9)",
+    "text":"event test",
+    "location":{
+        "longitude":127.04275784194242,
+        "latitude":37.28335975273373
+    },
+    "images":["test1.jpg","test2.jpg"], 
+    "rewards":500, //리워드
+    "firstComeNum":10, //선착순 사람 수
+    "startDate":"2021-10-20" //시작 날짜
+}
+```
+
+- **RETURN** :
+
+성공
+
+```
+{
+    "status": "SUCCESS",
+    "message": "이벤트를 생성하였습니다.",
+    "data": {
+        "createdAt": "2021-10-21T23:46:36.516Z",
+        "updatedAt": "2021-10-21T23:46:36.516Z",
+        "images": [
+            "test1.jpg",
+            "test2.jpg"
+        ],
+        "isEvent": true,
+        "status": 0,
+        "_id": "61717d54c3ae9251b8e650fb",
+        "_user": "61365d8cd4e22a2dd4df2a6f",
+        "_dandelion": "614c4ae99aa99a08e0d57c30",
+        "location": {
+            "type": "Point",
+            "coordinates": [
+                127.04275784194242,
+                37.28335975273373
+            ]
+        },
+        "firstComeNum": 10,
+        "title": "10.21 event test(9)",
+        "text": "event test",
+        "rewards": "500",
+        "startDate": "2021-10-20T00:00:00.000Z",
+        "__v": 0
+    }
+}
+```
+
+#### 4-2. 이벤트 가져오기
+
+- **URL** : /:dandelionId/event/
+- **METHOD** : /GET
+- **HEADER** :( x-access-token : 토큰 값 ) (key : value)
+- **PATH VARIABLES** : ( dandelionId : 민들레의 ObjectId, 즉 인덱스 ) (key : value)
+- **QUERY PARAMS** : 
+  * ( page : 현재 페이지 수 ) (key : value) (시작은 0부터)
+  * ( maxPost : 페이지마다 가져올 게시글 수 ) (key : value)
+- **RETURN** :
+
+성공
+
+```
+{
+    "status": "SUCCESS",
+    "message": "민들레에 해당하는 이벤트입니다.",
+    "data": [
+        {
+            "_id": "61717d54c3ae9251b8e650fb",
+            "createdAt": "2021-10-21T23:46:36.516Z",
+            "updatedAt": "2021-10-21T23:46:36.516Z",
+            "images": [
+                "test1.jpg",
+                "test2.jpg"
+            ],
+            "status": 0,
+            "_user": {
+                "_id": "61365d8cd4e22a2dd4df2a6f",
+                "name": "testUser0907"
+            },
+            "_dandelion": "614c4ae99aa99a08e0d57c30",
+            "location": {
+                "longitude": 127.04275784194242,
+                "latitude": 37.28335975273373
+            },
+            "firstComeNum": 10,
+            "title": "10.21 event test(9)",
+            "text": "event test",
+            "rewards": "500",
+            "startDate": "2021-10-20T00:00:00.000Z",
+            "comments": 0,
+            "likes": 0
+        }
+    ]
+}
+```
+
+#### 4-3. 이벤트 수정
+
+- **URL** : /:dandelionId/event/update/:eventId
+- **METHOD** : /PATCH
+- **HEADER** :( x-access-token : 토큰 값 ) (key : value)
+- **PATH VARIABLES** : 
+  * ( dandelionId : 민들레의 ObjectId, 즉 인덱스 ) (key : value)
+  * ( eventId : 이벤트의 ObjectId, 즉 인덱스 ) (key : value)
+- **REQUEST BODY** :
+
+```
+{
+    "title":"new Event has Changed!!",
+    "text":"블라블라 location은 아무거나 들어가지 않음~.",
+    "location":{
+        "longitude":127.04275784194242,
+        "latitude":37.28335975273373
+    },
+    "images":["test1.jpg","test2.jpg"],
+    "rewards":400,
+    "firstComeNum":8,
+    "startDate":"2021-10-12"
+}
+```
+
+- **RETURN** :
+
+성공
+
+```
+{
+    "status": "SUCCESS",
+    "message": "이벤트가 수정되었습니다."
+}
+```
+
+#### 4-4. 이벤트 삭제
+
+- **URL** : /:dandelionId/event/delete/:eventId
+- **METHOD** : /DELETE
+- **HEADER** :( x-access-token : 토큰 값 ) (key : value)
+- **PATH VARIABLES** : 
+  * ( dandelionId : 민들레의 ObjectId, 즉 인덱스 ) (key : value)
+  * ( eventId : 이벤트의 ObjectId, 즉 인덱스 ) (key : value)
+- **RETURN** :
+
+성공
+
+```
+{
+    "status": "SUCCESS",
+    "message": "이벤트를 삭제하였습니다."
+}
+```
+실패
+
+```
+{
+    "status": "SUCCESS",
+    "message": (case에 따른 메세지)
+}
+```
+
+1. 존재하지 않는 민들레 인덱스인 경우
+2. 존재하지 않는 이벤트 인덱스인 경우
+3. 이벤트 인덱스가 민들레 인덱스와 매치하지 않는 경우
+4. 인덱스 타입이 잘못된 ObjectId인 경우
 
 ---
 
