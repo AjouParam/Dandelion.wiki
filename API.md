@@ -996,6 +996,86 @@ Node.js의 서버가 켜져 있는 상황에서 React-Native가 get, post 등의
 4. 인덱스 타입이 잘못된 ObjectId인 경우
 5. 작성자가 아닌 경우에 삭제/수정하려는 경우
 
+
+### 6. 게시글/이벤트
+
+#### 6-1. 게시글/이벤트 좋아요
+
+- **URL** : /:dandelionId/:postId/like
+- **METHOD** : /POST
+- **HEADER** :( x-access-token : 토큰 값 ) (key : value)
+- **PATH VARIABLES** : 
+  * ( dandelionId : 민들레의 ObjectId, 즉 인덱스 ) (key : value)
+  * ( postId : 게시글/이벤트의 ObjectId, 즉 인덱스 ) (key : value)
+
+- **RETURN** :
+
+성공
+
+1. 좋아요
+```
+{
+    "status": "SUCCESS",
+    "message": "좋아요를 완료하였습니다.",
+    "data": {
+        "currentLikeStatus": true //현재 사용자의 해당 게시글에 대한 좋아요 상태
+    }
+}
+```
+2. 좋아요 취소
+```
+{
+    "status": "SUCCESS",
+    "message": "좋아요를 취소했습니다.",
+    "data": {
+        "currentLikeStatus": false
+    }
+}
+```
+
+#### 6-2. 게시글/이벤트 상세 조회
+
+- **URL** : /:dandelionId/:postId/detail
+- **METHOD** : /GET
+- **HEADER** :( x-access-token : 토큰 값 ) (key : value)
+- **PATH VARIABLES** : 
+  * ( dandelionId : 민들레의 ObjectId, 즉 인덱스 ) (key : value)
+  * ( postId : 게시글/이벤트의 ObjectId, 즉 인덱스 ) (key : value)
+
+- **RETURN** :
+
+성공
+
+```
+{
+    "status": "SUCCESS",
+    "message": "게시글 상세 정보입니다.",
+    "data": {
+        "_id": "6171719d593f7647dc230f91",
+        "createdAt": "2021-10-21T13:56:45.000Z",
+        "updatedAt": "2021-10-21T13:56:30.716Z",
+        "images": [
+            "test1.jpg",
+            "test2.jpg"
+        ],
+        "isEvent": true, //게시글이면 false
+        "_user": {
+            "_id": "61365d8cd4e22a2dd4df2a6f",
+            "name": "testUser0907"
+        },
+        "_dandelion": "614c4ae99aa99a08e0d57c30",
+        "location": {
+            "longitude": 127.04275784194242,
+            "latitude": 37.28335975273373
+        },
+        "title": "10.21 event test",
+        "text": "event test",
+        "comments": 0,
+        "likes": 1
+    }
+}
+```
+
 ---
 
 ### TroubleShooting
