@@ -645,7 +645,8 @@ Node.js의 서버가 켜져 있는 상황에서 React-Native가 get, post 등의
             "rewards": "500",
             "startDate": "2021-10-20T00:00:00.000Z",
             "comments": 0,
-            "likes": 0
+            "likes": 0,
+            "userLIke":true
         }
     ]
 }
