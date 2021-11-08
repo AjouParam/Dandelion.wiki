@@ -473,7 +473,8 @@ Node.js의 서버가 켜져 있는 상황에서 React-Native가 get, post 등의
                 "two"
             ],
             "likes": 0,
-            "comments": 0
+            "comments": 0,
+            "userLike": true //현재 유저가 해당 게시글 좋아요 눌렀는지 여부
         }
     ]
 }
@@ -1073,6 +1074,123 @@ Node.js의 서버가 켜져 있는 상황에서 React-Native가 get, post 등의
         "comments": 0,
         "likes": 1
     }
+}
+```
+
+### 7. 마이페이지
+
+#### 7-1. 내가 쓴 글 조회
+
+- **URL** : /dandelion/post/get/mine
+- **METHOD** : /GET
+- **HEADER** :( x-access-token : 토큰 값 ) (key : value)
+- **QUERY PARAMS** : 
+  * ( page : 현재 페이지 수 ) (key : value) (시작은 0부터)
+  * ( maxPost : 페이지마다 가져올 답글 수 ) (key : value)
+
+- **RETURN** :
+
+성공
+
+```
+{
+    "status": "SUCCESS",
+    "message": "내가 작성한 게시글입니다.",
+    "data": [
+        {
+            "_id": "616c58c6e31deb2e741afe65",
+            "createdAt": "2021-10-17T17:09:26.064Z",
+            "updatedAt": "2021-10-17T11:43:39.681Z",
+            "images": [
+                "test1.jpg",
+                "test2.jpg"
+            ],
+            "isEvent": false,
+            "_user": {
+                "_id": "61365d8cd4e22a2dd4df2a6f",
+                "name": "testUser0907"
+            },
+            "_dandelion": "616c086ae27a6c277cbcc00d",
+            "location": {
+                "longitude": 127.01521012887964,
+                "latitude": 37.278575439309265
+            },
+            "title": "달고나 게시글",
+            "text": "location은 아무거나 들어감.",
+            "comments": 2,
+            "likes": 0,
+            "userLike":true //현재 유저가 해당 게시글을 좋아요 했는지의 여부
+        },
+    ]
+}
+```
+
+#### 7-2. 내가 심은 민들레 조회
+
+- **URL** : /dandelion/get/mine
+- **METHOD** : /GET
+- **HEADER** :( x-access-token : 토큰 값 ) (key : value)
+- **QUERY PARAMS** : 
+  * ( page : 현재 페이지 수 ) (key : value) (시작은 0부터)
+  * ( maxPost : 페이지마다 가져올 답글 수 ) (key : value)
+- **REQUEST BODY** :
+
+```
+{
+    "currentPosition":{
+        "latitude" : 37.28326843430806,
+        "longitude":127.04454697578383
+    } //사용자 현재 위치
+}
+```
+- **RETURN** :
+
+성공
+
+```
+{
+    "status": "SUCCESS",
+    "message": "내가 심은 민들레입니다.",
+    "data": [
+        {
+            "_id": "615a92e6b74ebb4dc8ebcb7d",
+            "createdAt": "2021-10-04T05:36:38.403Z",
+            "level": 1,
+            "name": "실험",
+            "_creator": {
+                "_id": "61365d8cd4e22a2dd4df2a6f",
+                "name": "testUser0907",
+                "thumbnail":(유저 프사 s3 링크)
+            },
+            "location": {
+                "longitude": 127.04271614831424,
+                "latitude": 37.283268525520704
+            },
+            "description": "실험시러",
+            "distance": 2491.6923360161572, //사용자 현재 위치로부터 민들레까지의 거리(m)
+            "events": 0 //이벤트 개수
+            "cumulativeVisitors": 1 //누적방문자수 (아직 방문 api와 테스트 데이터가 없어 실제 데이터에는 표시 되지 않을 것. 그러나 이후 이렇게 구현할 예정.)
+        },
+        {
+            "_id": "615a924b4564ef6ee0909ddd",
+            "createdAt": "2021-10-04T05:34:03.127Z",
+            "level": 1,
+            "name": "기숙사 매점",
+            "_creator": {
+                "_id": "61365d8cd4e22a2dd4df2a6f",
+                "name": "testUser0907",
+                "thumbnail":(유저 프사 s3 링크)
+            },
+            "location": {
+                "longitude": 127.04560343208409,
+                "latitude": 37.284512523458666
+            },
+            "description": "기매 맛잇졍",
+            "distance": 2771.9652301615392,
+            "events": 0,
+            "cumulativeVisitors": 3
+        }
+    ]
 }
 ```
 
