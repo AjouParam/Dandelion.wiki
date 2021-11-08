@@ -1086,7 +1086,7 @@ Node.js의 서버가 켜져 있는 상황에서 React-Native가 get, post 등의
 - **HEADER** :( x-access-token : 토큰 값 ) (key : value)
 - **QUERY PARAMS** : 
   * ( page : 현재 페이지 수 ) (key : value) (시작은 0부터)
-  * ( maxPost : 페이지마다 가져올 답글 수 ) (key : value)
+  * ( maxPost : 페이지마다 가져올 게시글 수 ) (key : value)
 
 - **RETURN** :
 
@@ -1132,7 +1132,7 @@ Node.js의 서버가 켜져 있는 상황에서 React-Native가 get, post 등의
 - **HEADER** :( x-access-token : 토큰 값 ) (key : value)
 - **QUERY PARAMS** : 
   * ( page : 현재 페이지 수 ) (key : value) (시작은 0부터)
-  * ( maxPost : 페이지마다 가져올 답글 수 ) (key : value)
+  * ( maxPost : 페이지마다 가져올 민들레 수 ) (key : value)
 - **REQUEST BODY** :
 
 ```
