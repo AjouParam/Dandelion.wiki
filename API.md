@@ -1128,7 +1128,7 @@ Node.js의 서버가 켜져 있는 상황에서 React-Native가 get, post 등의
 #### 7-2. 내가 심은 민들레 조회
 
 - **URL** : /dandelion/get/mine
-- **METHOD** : /GET
+- **METHOD** : /POST
 - **HEADER** :( x-access-token : 토큰 값 ) (key : value)
 - **QUERY PARAMS** : 
   * ( page : 현재 페이지 수 ) (key : value) (시작은 0부터)
