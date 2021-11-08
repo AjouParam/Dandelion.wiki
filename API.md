@@ -1072,7 +1072,8 @@ Node.js의 서버가 켜져 있는 상황에서 React-Native가 get, post 등의
         "title": "10.21 event test",
         "text": "event test",
         "comments": 0,
-        "likes": 1
+        "likes": 1,
+        "userLike":true
     }
 }
 ```
