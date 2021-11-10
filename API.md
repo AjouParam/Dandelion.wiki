@@ -271,6 +271,36 @@ Node.js의 서버가 켜져 있는 상황에서 React-Native가 get, post 등의
 }
 ```
 
+#### 1-6. 사용자 프로필 이미지 업로드
+
+- **URL** : /account/images/:destination
+- **METHOD** : /POST
+- **HEADER** :( x-access-token : 토큰 값 ) (key : value)
+- **PATH VARIABLES** : ( destination : thumbnail ) (key : value, 'thumbnail'이라는 문자열로 고정하여 주시면 됩니다. 이미지가 저장될 S3 폴더를 말합니다.)
+- **REQUEST BODY** :
+**form-data 형식**
+
+|                          KEY                           |                          VALUE                           |                          DESCRIPTION                           |
+| :-------------------------------------------------------: | :-------------------------------------------------------: | :-------------------------------------------------------: |
+|                      images                       |                      사용자가 첨부한 파일(ex. test1.jpg)                       |                        문자열이 아니라 파일이어야 함. 프로필이므로 최대 1개까지 업로드 가능                         |
+
+- **RETURN** :
+
+성공
+
+```
+{
+    "status": "SUCCESS",
+    "message": "사용자 이미지를 성공적으로 저장했습니다.",
+    "data": [
+        {
+            "fileName": "thumbnail/16926866294500.webp", // s3에서 해당 이미지를 식별하는 이름
+            "fileUrl": "https://paramdandelion.s3.ap-northeast-2.amazonaws.com/thumbnail/16926866294500.webp" // s3 링크
+        }
+    ]
+}
+```
+
 ### 2. 메인
 
 #### 2-1. 민들레 생성
@@ -1079,6 +1109,49 @@ Node.js의 서버가 켜져 있는 상황에서 React-Native가 get, post 등의
 }
 ```
 
+#### 6-3. 게시글/이벤트 이미지 업로드
+
+- **URL** : /dandelion/images/:destination
+- **METHOD** : /POST
+- **HEADER** :( x-access-token : 토큰 값 ) (key : value)
+- **PATH VARIABLES** : ( destination : post ) (key : value, 'post'이라는 문자열로 고정하여 주시면 됩니다. 이미지가 저장될 S3 폴더를 말합니다.)
+- **REQUEST BODY** :
+**form-data 형식**
+
+|                          KEY                           |                          VALUE                           |                          DESCRIPTION                           |
+| :-------------------------------------------------------: | :-------------------------------------------------------: | :-------------------------------------------------------: |
+|                      images                       |                      사용자가 첨부한 파일(ex. test1.jpg)                       |                        문자열이 아니라 파일이어야 함. 최대 10개까지 업로드 가능                        |
+|                      postId                       |                      ex.6187f9dcb7da7625008b5c5c                       |                        게시글/이벤트의 Object ID                        |
+
+- **RETURN** :
+
+성공
+
+```
+{
+    "status": "SUCCESS",
+    "message": "이미지를 성공적으로 저장했습니다.",
+    "data": [
+        {
+            "fileName": "post/16745287686200.png",
+            "fileUrl": "https://paramdandelion.s3.ap-northeast-2.amazonaws.com/post/16745287686200.png"
+        },
+        {
+            "fileName": "post/16745290394400.PNG",
+            "fileUrl": "https://paramdandelion.s3.ap-northeast-2.amazonaws.com/post/16745290394400.PNG"
+        },
+        {
+            "fileName": "post/16745291647000.PNG",
+            "fileUrl": "https://paramdandelion.s3.ap-northeast-2.amazonaws.com/post/16745291647000.PNG"
+        },
+        {
+            "fileName": "post/16745302380600.PNG",
+            "fileUrl": "https://paramdandelion.s3.ap-northeast-2.amazonaws.com/post/16745302380600.PNG"
+        }
+    ]
+}
+```
+
 ### 7. 마이페이지
 
 #### 7-1. 내가 쓴 글 조회
@@ -1196,6 +1269,13 @@ Node.js의 서버가 켜져 있는 상황에서 React-Native가 get, post 등의
 }
 ```
 
+### 8. 이미지 업로드
+
+생성/수정할 때 해당 api들을 이용하게 된다. 예를 들어, 사용자가 사진이 있는 게시글/이벤트를 생성할 때, 기존 api를 사용해 게시글/이벤트를 먼저 생성하고 얻은 postID로 6-3. 게시글/이벤트 이미지 업로드를 호출한다. 수정할 때 이미지 업로드 API에서는 DB에 접근하여 기존 이미지들의 정보를 알아내 s3에서 삭제하고, 클라이언트가 보내준 사진들을 s3에 업로드한다.  
+불러오기에서는 s3링크를 사용해 이미지를 렌더링하면 된다.
+
+- [1-6. 사용자 프로필 이미지 업로드](#1-6.-사용자-프로필-이미지-업로드)
+- [6-3. 게시글/이벤트 이미지 업로드](#6-3.-게시글/이벤트-이미지-업로드)
 ---
 
 ### TroubleShooting
