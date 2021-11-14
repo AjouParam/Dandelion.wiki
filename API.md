@@ -408,6 +408,53 @@ Node.js의 서버가 켜져 있는 상황에서 React-Native가 get, post 등의
 }
 ```
 
+#### 2-3. 민들레 클릭(민들레 상세 정보 조회)
+
+- **URL** : /dandelion/getDetail/:dandelionId
+- **METHOD** : /POST
+- **HEADER** :( x-access-token : 토큰 값 ) (key : value)
+- **REQUEST BODY** :
+
+```
+{
+    "currentPosition":{
+        "latitude" : 37.278575439309275,
+        "longitude":127.01521012887963
+    }
+}
+```
+
+- **RETURN** :
+
+성공
+
+```
+{
+    "status": "SUCCESS",
+    "message": "민들레 상세 정보입니다.",
+    "data": [
+        {
+            "_id": "616c086ae27a6c277cbcc00d",
+            "createdAt": "2021-10-17T11:26:34.845Z",
+            "level": 1,
+            "name": "추억의 달고나",
+            "_creator": {
+                "_id": "61365d8cd4e22a2dd4df2a6f",
+                "name": "testUser0907",
+                "thumbnail": "https://paramdandelion.s3.ap-northeast-2.amazonaws.com/thumbnail/16926866294500.webp"
+            },
+            "location": {
+                "longitude": 127.01521012887963,
+                "latitude": 37.278575439309265
+            },
+            "description": "오징어게임에 나왔던 달고나 핫스팟",
+            "distance": 5.007103355365494e-10, (미터 단위입니다)
+            "events": 1
+        }
+    ]
+}
+```
+
 ### 3. 민들레 상세 - 게시글
 
 #### 3-1. 게시글 생성
@@ -640,7 +687,7 @@ Node.js의 서버가 켜져 있는 상황에서 React-Native가 get, post 등의
 - **HEADER** :( x-access-token : 토큰 값 ) (key : value)
 - **PATH VARIABLES** : ( dandelionId : 민들레의 ObjectId, 즉 인덱스 ) (key : value)
 - **QUERY PARAMS** : 
-  * ( page : 현재 페이지 수 ) (key : value) (시작은 0부터)
+  * ( page : 현재 페이지 수 ) (key : value) (시작은 1부터)
   * ( maxPost : 페이지마다 가져올 이벤트 수 ) (key : value)
 - **RETURN** :
 
@@ -795,7 +842,7 @@ Node.js의 서버가 켜져 있는 상황에서 React-Native가 get, post 등의
 - **HEADER** :( x-access-token : 토큰 값 ) (key : value)
 - **PATH VARIABLES** : ( postId : 민들레 게시글/이벤트의 ObjectId, 즉 인덱스 ) (key : value)
 - **QUERY PARAMS** : 
-  * ( page : 현재 페이지 수 ) (key : value) (시작은 0부터)
+  * ( page : 현재 페이지 수 ) (key : value) (시작은 1부터)
   * ( maxPost : 페이지마다 가져올 댓글 수 ) (key : value)
 - **RETURN** :
 
@@ -940,7 +987,7 @@ Node.js의 서버가 켜져 있는 상황에서 React-Native가 get, post 등의
 - **HEADER** :( x-access-token : 토큰 값 ) (key : value)
 - **PATH VARIABLES** : ( parentCommentId : 댓글의 ObjectId ) (key : value)
 - **QUERY PARAMS** : 
-  * ( page : 현재 페이지 수 ) (key : value) (시작은 0부터)
+  * ( page : 현재 페이지 수 ) (key : value) (시작은 1부터)
   * ( maxPost : 페이지마다 가져올 답글 수 ) (key : value)
 - **RETURN** :
 
@@ -1160,7 +1207,7 @@ Node.js의 서버가 켜져 있는 상황에서 React-Native가 get, post 등의
 - **METHOD** : /GET
 - **HEADER** :( x-access-token : 토큰 값 ) (key : value)
 - **QUERY PARAMS** : 
-  * ( page : 현재 페이지 수 ) (key : value) (시작은 0부터)
+  * ( page : 현재 페이지 수 ) (key : value) (시작은 1부터)
   * ( maxPost : 페이지마다 가져올 게시글 수 ) (key : value)
 
 - **RETURN** :
@@ -1206,7 +1253,7 @@ Node.js의 서버가 켜져 있는 상황에서 React-Native가 get, post 등의
 - **METHOD** : /POST
 - **HEADER** :( x-access-token : 토큰 값 ) (key : value)
 - **QUERY PARAMS** : 
-  * ( page : 현재 페이지 수 ) (key : value) (시작은 0부터)
+  * ( page : 현재 페이지 수 ) (key : value) (시작은 1부터)
   * ( maxPost : 페이지마다 가져올 민들레 수 ) (key : value)
 - **REQUEST BODY** :
 
