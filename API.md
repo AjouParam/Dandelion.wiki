@@ -448,7 +448,9 @@ Node.js의 서버가 켜져 있는 상황에서 React-Native가 get, post 등의
                 "latitude": 37.278575439309265
             },
             "description": "오징어게임에 나왔던 달고나 핫스팟",
-            "distance": 5.007103355365494e-10, (미터 단위입니다)
+            "distance": 5.007103355365494e-10, (미터 단위입니다),
+            "cumulativeVisitors" : 0 (누적방문자)
+            "realTimeVisitors" : 0 (실시간방문자)
             "events": 1
         }
     ]
