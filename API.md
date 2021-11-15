@@ -413,6 +413,8 @@ Node.js의 서버가 켜져 있는 상황에서 React-Native가 get, post 등의
 - **URL** : /dandelion/getDetail/:dandelionId
 - **METHOD** : /POST
 - **HEADER** :( x-access-token : 토큰 값 ) (key : value)
+- **PATH VARIABLES** : 
+  * ( dandelionId : 민들레의 ObjectId, 즉 인덱스 ) (key : value)
 - **REQUEST BODY** :
 
 ```
@@ -454,6 +456,82 @@ Node.js의 서버가 켜져 있는 상황에서 React-Native가 get, post 등의
             "events": 1
         }
     ]
+}
+```
+
+#### 2-4. 민들레 방문
+
+- **URL** : /dandelion/visit/:dandelionId
+- **METHOD** : /POST
+- **HEADER** :( x-access-token : 토큰 값 ) (key : value)
+- **PATH VARIABLES** : 
+  * ( dandelionId : 민들레의 ObjectId, 즉 인덱스 ) (key : value)
+- **REQUEST BODY** :
+
+```
+{
+    "currentPosition":{
+        "latitude" : 37.278575439309275,
+        "longitude":127.01521012887963
+    }
+}
+```
+
+- **RETURN** :
+
+성공
+
+```
+{
+    "status": "SUCCESS",
+    "message": "민들레 방문 정보를 저장하였습니다.",
+    "data": [
+        {
+            "_id": "616c086ae27a6c277cbcc00d",
+            "createdAt": "2021-10-17T11:26:34.845Z",
+            "level": 1,
+            "name": "추억의 달고나",
+            "_creator": {
+                "_id": "61365d8cd4e22a2dd4df2a6f",
+                "name": "testUser0907",
+                "thumbnail": "https://paramdandelion.s3.ap-northeast-2.amazonaws.com/thumbnail/16926866294500.webp"
+            },
+            "location": {
+                "longitude": 127.01521012887963,
+                "latitude": 37.278575439309265
+            },
+            "description": "오징어게임에 나왔던 달고나 핫스팟",
+            "cumulativeVisitors": 17,
+            "realTimeVisitors": 15,
+            "distance": 5.007103355365494e-10, (미터 단위입니다)
+            "events": 1,
+            "recentImages": [
+                "test1.jpg",
+                "test2.jpg",
+                "https://paramdandelion.s3.ap-northeast-2.amazonaws.com/post/7247523409265676.PNG",
+                "https://paramdandelion.s3.ap-northeast-2.amazonaws.com/post/7247523410409342.PNG"
+            ] (최근 이미지 링크들, 최대 8개)
+        }
+    ]
+}
+```
+
+#### 2-5. 민들레 나감
+
+- **URL** : /dandelion/exit/:dandelionId
+- **METHOD** : /GET
+- **HEADER** :( x-access-token : 토큰 값 ) (key : value)
+- **PATH VARIABLES** : 
+  * ( dandelionId : 민들레의 ObjectId, 즉 인덱스 ) (key : value)
+
+- **RETURN** :
+
+성공
+
+```
+{
+    "status": "SUCCESS",
+    "message": "민들레 실시간 방문자 수가 1 감소하였습니다."
 }
 ```
 
