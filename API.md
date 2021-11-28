@@ -1403,6 +1403,129 @@ Node.js의 서버가 켜져 있는 상황에서 React-Native가 get, post 등의
 
 - [1-6. 사용자 프로필 이미지 업로드](#1-6-사용자-프로필-이미지-업로드)
 - [6-3. 게시글/이벤트 이미지 업로드](#6-3-게시글이벤트-이미지-업로드)
+
+### 9. 핫스팟
+
+#### 9-1. 내 주변 핫스팟 가져오기
+
+- **URL** : /dandelion/get/hotspot/local
+- **METHOD** : /POST
+- **HEADER** :( x-access-token : 토큰 값 ) (key : value)
+- **QUERY PARAMS** : 
+  * ( page : 현재 페이지 수 ) (key : value) (시작은 1부터)
+  * ( maxPost : 페이지마다 가져올 민들레 수 ) (key : value)
+- **REQUEST BODY** :
+
+```
+{
+    "currentPosition":{
+        "latitude" : 37.28326843430806,
+        "longitude":127.04454697578383
+    }, //사용자 현재 위치
+   "maxDistance" : 300 // 미터 단위
+}
+```
+- **RETURN** :
+
+성공
+
+```
+{
+    "status": "SUCCESS",
+    "message": "내 주변 민들레 핫스팟입니다.",
+    "data": [
+        {
+            "_id": "6193dd5be752e567bb1d0a70",
+            "level": 4,
+            "cumulativeVisitors": 223,
+            "realTimeVisitors": 122,
+            "name": "인마상",
+            "location": {
+                "longitude": 127.043495,
+                "latitude": 37.28236
+            },
+            "description": "왜 인마상일까요?",
+            "distance": 2.4579438848212036,
+            "events": 2
+        },
+        {
+            "_id": "6193da36e752e567bb1d0a29",
+            "level": 4,
+            "cumulativeVisitors": 102,
+            "realTimeVisitors": 60,
+            "name": "중앙도서관",
+            "location": {
+                "longitude": 127.044195,
+                "latitude": 37.28144
+            },
+            "description": "#최초_민들레_생성",
+            "distance": 119.19073980870387,
+            "events": 2
+        }
+    ]
+}
+```
+
+#### 9-2. 전국 핫스팟 가져오기
+
+- **URL** : /dandelion/get/hotspot/national
+- **METHOD** : /POST
+- **HEADER** :( x-access-token : 토큰 값 ) (key : value)
+- **QUERY PARAMS** : 
+  * ( page : 현재 페이지 수 ) (key : value) (시작은 1부터)
+  * ( maxPost : 페이지마다 가져올 민들레 수 ) (key : value)
+- **REQUEST BODY** :
+
+```
+{
+    "currentPosition":{
+        "latitude" : 37.28326843430806,
+        "longitude":127.04454697578383
+    } //사용자 현재 위치
+}
+```
+- **RETURN** :
+
+성공
+
+```
+{
+    "status": "SUCCESS",
+    "message": "내 주변 민들레 핫스팟입니다.",
+    "data": [
+        {
+            "_id": "6193dd5be752e567bb1d0a70",
+            "level": 4,
+            "cumulativeVisitors": 223,
+            "realTimeVisitors": 122,
+            "name": "인마상",
+            "location": {
+                "longitude": 127.043495,
+                "latitude": 37.28236
+            },
+            "description": "왜 인마상일까요?",
+            "distance": 2.4579438848212036,
+            "events": 2
+        },
+        {
+            "_id": "6193da36e752e567bb1d0a29",
+            "level": 4,
+            "cumulativeVisitors": 102,
+            "realTimeVisitors": 60,
+            "name": "중앙도서관",
+            "location": {
+                "longitude": 127.044195,
+                "latitude": 37.28144
+            },
+            "description": "#최초_민들레_생성",
+            "distance": 119.19073980870387,
+            "events": 2
+        }
+    ]
+}
+```
+
+
 ---
 
 ### TroubleShooting
